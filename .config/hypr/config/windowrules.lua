@@ -45,6 +45,29 @@ hl.window_rule({
     workspace        = gamingWorkspace,
 })
 
+-- Games: always fully opaque, no blur, fullscreen
+-- (global active/inactive_opacity in decorations.lua would otherwise make them see-through)
+local gameMatches = {
+    { content = "game" },
+    { class = gamingApps },
+    { class = "^(Minecraft.*|minecraft)$" },            -- Minecraft Java (not the launcher: "minecraft-launcher")
+    { class = "^([Cc]ross[Cc]ode|nw|nwjs)$" },           -- CrossCode (nw.js)
+    { title = "^(CrossCode)$" },
+    { class = "^(.*\\.exe)$", float = false },           -- Wine / Proton / Lutris / Heroic games
+}
+for _, m in ipairs(gameMatches) do
+    hl.window_rule({ match = m, opacity = "1.0 override 1.0 override 1.0 override", no_blur = true, no_dim = true })
+end
+
+local fullscreenGames = {
+    { class = "^(Minecraft.*|minecraft)$" },
+    { class = "^([Cc]ross[Cc]ode|nw|nwjs)$" },
+    { title = "^(CrossCode)$" },
+}
+for _, m in ipairs(fullscreenGames) do
+    hl.window_rule({ match = m, workspace = gamingWorkspace, fullscreen = true, content = "game" })
+end
+
 -- Apps
 hl.window_rule({ match = { class = "^(.*\\.exe)$", float = true }, monitor = PRIMARY_MONITOR, center = true, fullscreen_state = 0 })
 hl.window_rule({ match = { class = "^(.*[Ll]auncher.*)$" }, float = true, monitor = PRIMARY_MONITOR })
